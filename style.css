@@ -1,0 +1,287 @@
+:root{
+  --bg:#0b1220;
+  --panel:#0f1a2e;
+  --panel-2:#111f38;
+  --text:#e7eefc;
+  --muted:#a9b7d3;
+  --border:rgba(255,255,255,.10);
+  --accent:#6ea8fe;
+  --danger:#ff6b6b;
+  --ok:#4dd4ac;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 14px;
+  --max: 1050px;
+  --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:var(--font);
+  background: radial-gradient(1200px 800px at 10% 0%, #132547 0%, var(--bg) 55%, #070c16 100%);
+  color:var(--text);
+  line-height:1.5;
+}
+
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+
+.container{
+  max-width:var(--max);
+  margin:0 auto;
+  padding:24px 18px;
+}
+
+.nav{
+  position:sticky;
+  top:0;
+  backdrop-filter: blur(10px);
+  background: rgba(11,18,32,.7);
+  border-bottom:1px solid var(--border);
+  z-index: 50;
+}
+.nav-inner{
+  max-width:var(--max);
+  margin:0 auto;
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  letter-spacing:.2px;
+  color:var(--text);
+}
+.brand-badge{
+  width:34px;height:34px;border-radius:10px;
+  background: linear-gradient(135deg, #6ea8fe, #4dd4ac);
+  box-shadow: var(--shadow);
+}
+.nav-links{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.nav-links a{
+  color:var(--text);
+  opacity:.9;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid transparent;
+}
+.nav-links a:hover{
+  background: rgba(255,255,255,.06);
+  border-color: var(--border);
+  text-decoration:none;
+}
+
+.nav-links a.active{
+  background: rgba(255,255,255,.08);
+  border-color: var(--border);
+}
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding:18px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap:16px;
+}
+@media (max-width: 900px){
+  .grid{grid-template-columns:1fr}
+}
+
+h1{font-size:28px;margin:0 0 14px}
+h2{font-size:18px;margin:0 0 10px;color:var(--muted);font-weight:600}
+p{margin:10px 0;color:var(--muted)}
+small{color:var(--muted)}
+
+.table{
+  width:100%;
+  border-collapse: collapse;
+  overflow:hidden;
+  border-radius: 12px;
+}
+.table th, .table td{
+  padding:12px 12px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+}
+.table th{
+  font-size:12px;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.table tr:hover td{
+  background: rgba(255,255,255,.04);
+}
+
+.list{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.item{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:flex-start;
+  padding:14px;
+  border-radius: 12px;
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.04);
+}
+.item:hover{background: rgba(255,255,255,.06)}
+.item-title{font-weight:700;color:var(--text)}
+.item-meta{color:var(--muted);font-size:14px;margin-top:4px}
+.badge{
+  display:inline-block;
+  padding:6px 10px;
+  border-radius: 999px;
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-size:12px;
+  white-space:nowrap;
+}
+
+form{margin:0}
+.input, textarea, select{
+  width:100%;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background: rgba(0,0,0,.25);
+  color:var(--text);
+  outline:none;
+}
+textarea{min-height:120px;resize:vertical}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width: 700px){.row{grid-template-columns:1fr}}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius: 12px;
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.07);
+  color:var(--text);
+  cursor:pointer;
+  font-weight:650;
+}
+.btn:hover{background: rgba(255,255,255,.10)}
+.btn-primary{
+  background: linear-gradient(135deg, rgba(110,168,254,.9), rgba(77,212,172,.9));
+  border-color: transparent;
+  color:#08111f;
+}
+.btn-primary:hover{filter:brightness(1.05)}
+.btn-danger{
+  background: rgba(255,107,107,.12);
+  border-color: rgba(255,107,107,.35);
+  color: var(--danger);
+}
+.btn-danger:hover{background: rgba(255,107,107,.18)}
+
+.notice{
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+}
+.notice.ok{border-color: rgba(77,212,172,.35); background: rgba(77,212,172,.10)}
+.notice.bad{border-color: rgba(255,107,107,.35); background: rgba(255,107,107,.10)}
+
+/* Courses list cards */
+.course-grid{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:12px;
+}
+
+.course-card{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  padding:16px;
+  border-radius: 14px;
+  border:1px solid var(--border);
+  background: rgba(255,255,255,.04);
+}
+.course-card:hover{background: rgba(255,255,255,.06)}
+
+.course-left{min-width:0}
+.course-title{
+  font-weight:800;
+  font-size:16px;
+  color: var(--text);
+  margin:0 0 6px;
+}
+.course-desc{
+  margin:0;
+  font-size:14px;
+  color: var(--muted);
+}
+
+.course-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 10px;
+  border-radius: 999px;
+  border:1px solid var(--border);
+  color: var(--muted);
+  font-size:12px;
+}
+
+.progress{
+  height:10px;
+  width: 220px;
+  max-width: 35vw;
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  overflow:hidden;
+  border:1px solid var(--border);
+}
+.progress > div{
+  height:100%;
+  width: var(--w);
+  background: linear-gradient(90deg, rgba(110,168,254,.9), rgba(77,212,172,.9));
+}
+
+.course-right{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:10px;
+  flex-shrink:0;
+}
+.badge-full{
+  border-color: rgba(255,107,107,.35);
+  color: #ff6b6b;
+}
